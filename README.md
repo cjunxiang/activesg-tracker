@@ -52,6 +52,10 @@ headful Chromium, crawl4ai's undetected and camoufox modes. Residential egress i
 the only thing that passes, so the service polls through Firecrawl's hosted
 scraping, which brings its own rotating proxy pool.
 
+The collector targets the **v2 Scrape API** (`POST https://api.firecrawl.dev/v2/scrape`).
+Firecrawl shuts down v1 on 10 December 2026 at 15:00 UTC, after which v1 requests
+return HTTP 410.
+
 Design goals, both sides of each request:
 
 - **ActiveSG sees** one request every ~8-9 minutes, only while facilities are open

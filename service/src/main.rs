@@ -29,7 +29,9 @@ const POLL_URL: &str = "https://activesg.gov.sg/api/trpc/pass.getFacilityCapacit
 
 use chrono::{Datelike, FixedOffset, TimeZone, Timelike};
 
-const FIRECRAWL_API: &str = "https://api.firecrawl.dev/v1/scrape";
+// Firecrawl v2. v1 shuts down 2026-12-10 15:00 UTC and then returns HTTP 410.
+// Request/response shape for this scrape call is unchanged between versions.
+const FIRECRAWL_API: &str = "https://api.firecrawl.dev/v2/scrape";
 /// Singapore has no DST, so a fixed offset is exact.
 const SGT_SECS: i32 = 8 * 3600;
 const JITTER_SECS: i64 = 180;
